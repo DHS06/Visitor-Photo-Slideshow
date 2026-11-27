@@ -1,6 +1,8 @@
-
+from flask import send_from_directory, abort
+from dotenv import load_dotenv
 import os
 import uuid
+
 from io import BytesIO
 from flask import jsonify
 from flask import (
@@ -12,6 +14,7 @@ from flask import (
     flash
 )
 
+load_dotenv()
 from werkzeug.utils import secure_filename
 from PIL import Image, UnidentifiedImageError
 
@@ -24,11 +27,15 @@ from database import get_db_connection, init_db
 
 app = Flask(__name__)
 
-app.secret_key = "development-secret-key"
+app.secret_key = os.getenv("SECRET_KEY")
 
-UPLOAD_FOLDER = os.path.join(
-    app.root_path, "static", "uploads"
-)
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY is missing from the .env file.")
+
+
+UPLOAD_FOLDER = os.path.join(app.root_path, "private_uploads")
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png", "webp"}
 
@@ -46,30 +53,42 @@ app.config["MAX_CONTENT_LENGTH"] = 52 * 1024 * 1024
 # 2. Image Validation
 # --------------------------------------------------
 
+
 def is_valid_image(file_data, original_filename):
 
     extension = original_filename.rsplit(".", 1)[-1].lower()
 
-    if extension not in ALLOWED_EXTENSIONS:
-        return False
+    allowed_formats = {
+        "JPEG": {"jpg", "jpeg"},
+        "PNG": {"png"},
+        "WEBP": {"webp"}
+    }
 
     try:
-        image = Image.open(BytesIO(file_data))
 
-        allowed_formats = {
-            "JPEG": {"jpg", "jpeg"},
-            "PNG": {"png"},
-            "WEBP": {"webp"}
-        }
+        # Open image and check its actual format
+        image = Image.open(BytesIO(file_data))
 
         if extension not in allowed_formats.get(image.format, set()):
             return False
 
+        # Protect against excessively large images
+        max_pixels = 25_000_000
+
+        if image.width * image.height > max_pixels:
+            return False
+
+        # Verify image file integrity
         image.verify()
 
         return True
 
-    except (UnidentifiedImageError, OSError, ValueError):
+    except (
+        UnidentifiedImageError,
+        OSError,
+        ValueError,
+        Image.DecompressionBombError
+    ):
         return False
 
 
@@ -359,9 +378,9 @@ def get_all_photos():
             "photo_id": photo["photo_id"],
             "filename": photo["filename"],
             "visitor_name": photo["name"],
-            "url": url_for(
-                "static",
-                filename="uploads/" + photo["filename"]
+           "url": url_for(
+                "serve_photo",
+                photo_id=photo["photo_id"]
             )
         })
 
@@ -375,8 +394,44 @@ def get_all_photos():
 # 10. Run Application
 # --------------------------------------------------
 
+@app.route("/photo/<int:photo_id>")
+def serve_photo(photo_id):
 
+    connection = get_db_connection()
+
+    photo = connection.execute(
+        """
+        SELECT filename
+        FROM photos
+        WHERE photo_id = ?
+        AND is_active = 1
+        AND consent_given = 1
+        """,
+        (photo_id,)
+    ).fetchone()
+
+    connection.close()
+
+    if not photo:
+        abort(404)
+
+    return send_from_directory(
+        UPLOAD_FOLDER,
+        photo["filename"]
+    )
+
+@app.errorhandler(413)
+def request_entity_too_large(error):
+
+    return (
+        "Upload too large. Please upload a maximum of "
+        "10 photos, each up to 5 MB.",
+        413
+    )
 # --------------------------------------------------
+
+
+
 # 8. Run Application
 # --------------------------------------------------
 

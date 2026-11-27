@@ -1,10 +1,21 @@
-<CodeBlock language="text" editable>
+# Python
 venv/
 __pycache__/
 *.pyc
+
+# Environment variables
 .env
-instance/*.db
+
+# Database
+instance/
+*.db
+*.db-shm
+*.db-wal
+
+# Uploaded photos
+private_uploads/
 static/uploads/*
 !static/uploads/.gitkeep
+
+# Testing
 .pytest_cache/
-</CodeBlock>
