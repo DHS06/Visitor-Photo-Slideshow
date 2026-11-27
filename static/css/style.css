@@ -1,0 +1,287 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f5fb;
+    color: #26324a;
+}
+
+a {
+    color: #6255d9;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* ==============================
+   COMMON PAGE LAYOUT
+============================== */
+
+.upload-page,
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+}
+
+.upload-card,
+.register-card {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 42px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(42, 55, 90, 0.09);
+    animation: cardAppear 0.5s ease;
+}
+
+.register-card {
+    max-width: 500px;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   BRAND AND HEADINGS
+============================== */
+
+.brand {
+    color: #6255d9;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.upload-card h1,
+.register-card h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+    color: #202b45;
+}
+
+.upload-card h2 {
+    margin: 28px 0 10px;
+    font-size: 21px;
+    color: #303c58;
+}
+
+.intro {
+    color: #758099;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   REGISTRATION FORM
+============================== */
+
+.form-group {
+    margin-top: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #39445d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dfe3ee;
+    border-radius: 11px;
+    background: #fbfcff;
+    color: #26324a;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #8174e8;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(98, 85, 217, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #a1a9ba;
+}
+
+/* ==============================
+   UPLOAD SECTION
+============================== */
+
+.file-area {
+    display: block;
+    padding: 30px 20px;
+    text-align: center;
+    background: #f6f5ff;
+    border: 2px dashed #b9b1f5;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.file-area:hover {
+    background: #efedff;
+    border-color: #7163df;
+}
+
+.upload-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.file-area strong {
+    display: block;
+    color: #5548c8;
+    margin-bottom: 7px;
+}
+
+.file-area span {
+    color: #818ba0;
+    font-size: 13px;
+}
+
+.file-area input {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    color: #59647c;
+}
+
+.file-info {
+    margin: 14px 0 25px;
+    padding: 14px 17px;
+    background: #f8f9fc;
+    border-radius: 11px;
+    color: #68738a;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ==============================
+   CONSENT SECTION
+============================== */
+
+.consent-section {
+    padding: 18px;
+    background: #f8f9fc;
+    border: 1px solid #e8eaf2;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.consent-section label {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+.consent-section input {
+    margin-top: 4px;
+    accent-color: #6255d9;
+}
+
+.consent-section p {
+    color: #758099;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 12px 0 0 27px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.upload-button,
+.register-button {
+    display: block;
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #6255d9, #8271ec);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.upload-button:hover,
+.register-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(98, 85, 217, 0.25);
+}
+
+.upload-button:active,
+.register-button:active {
+    transform: translateY(0);
+}
+
+/* ==============================
+   FLASH MESSAGES
+============================== */
+
+.flash-message {
+    padding: 13px 16px;
+    margin: 15px 0;
+    border-radius: 10px;
+    background: #fff3e9;
+    color: #9b5623;
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+    .upload-card,
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .upload-card h1,
+    .register-card h1 {
+        font-size: 25px;
+    }
+}
