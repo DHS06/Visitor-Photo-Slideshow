@@ -7,87 +7,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Upload Your Photos</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
-    <h1>Welcome, {{ visitor.name }}!</h1>
+    <main class="upload-page">
 
-    <h2>Upload Your Photos</h2>
+        <section class="upload-card">
 
-    <p>
-        Share your favourite photos with us.
-        Your photos will appear on the slideshow display.
-    </p>
+            <div class="brand">Visitor Photo Slideshow</div>
 
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+            <h1>Welcome, {{ visitor.name }}! 👋</h1>
 
-    <form
-        action="{{ url_for('upload_photos', visitor_id=visitor.visitor_id) }}"
-        method="POST"
-        enctype="multipart/form-data"
-    >
+            <p class="intro">
+                Share your favourite memories with us.
+                Upload your photos and see them on our
+                visitor slideshow display.
+            </p>
 
-        <label>Select your photos:</label>
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
 
-        <br><br>
+            <form
+                action="{{ url_for('upload_photos', visitor_id=visitor.visitor_id) }}"
+                method="POST"
+                enctype="multipart/form-data"
+            >
 
-        <input
-            type="file"
-            name="photos"
-            accept=".jpg,.jpeg,.png,.webp"
-            multiple
-            required
-        >
+                <h2>Upload your photos</h2>
 
-        <p>
-            Supported formats: JPG, JPEG, PNG and WEBP.
-            <br>
-            Maximum size: 5 MB per photo.
-            <br>
-            Maximum 10 photos per upload.
-        </p>
+                <label class="file-area">
 
-        <br>
+                    <div class="upload-icon">📸</div>
 
-        <div class="consent-section">
+                    <strong>Choose your photos</strong>
 
-        <label>
-        <input
-            type="checkbox"
-            name="consent"
-            value="yes"
-            required
-        >
+                    <span>Select one or multiple images from your device</span>
 
-        I agree that my uploaded photos may be displayed
-        on the shared visitor slideshow screen.
-        </label>
+                    <input
+                        type="file"
+                        name="photos"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        multiple
+                        required
+                    >
 
-        <p>
-        I understand that my photos will be stored by this
-        application and displayed to other people viewing
-        the slideshow.
-    </p>
+                </label>
 
-    <p>
-        I understand that my photos will remain stored until
-        they are removed by the application administrator.
-    </p>
+                <div class="file-info">
+                    ✓ Supported formats: JPG, JPEG, PNG and WEBP<br>
+                    ✓ Maximum size: 5 MB per photo<br>
+                    ✓ Maximum 10 photos per upload
+                </div>
 
-</div>
+                <div class="consent-section">
 
-        <br><br>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="consent"
+                            value="yes"
+                            required
+                        >
 
-        <button type="submit">Upload Photos</button>
+                        <span>
+                            I agree that my uploaded photos may be
+                            displayed on the shared visitor slideshow screen.
+                        </span>
+                    </label>
 
-    </form>
+                    <p>
+                        My photos will be stored by this application
+                        and displayed to other people viewing the slideshow.
+                    </p>
+
+                    <p>
+                        Photos remain stored until someone managing
+                        the application removes them.
+                    </p>
+
+                </div>
+
+                <button type="submit" class="upload-button">
+                    Upload Photos
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
 
 </body>
 </html>

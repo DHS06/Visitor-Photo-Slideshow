@@ -8,74 +8,32 @@
 
     <title>Visitor Photo Slideshow</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #111;
-            color: white;
-            font-family: Arial, sans-serif;
-            overflow: hidden;
-        }
-
-        .slideshow-container {
-            height: 100vh;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        #slide-image {
-            max-width: 95%;
-            max-height: 85vh;
-            object-fit: contain;
-            display: none;
-        }
-
-        #empty-message {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .controls {
-            position: absolute;
-            bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        button {
-            padding: 10px 18px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        #photo-counter {
-            color: #ddd;
-        }
-    </style>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/slideshow.css') }}">
 </head>
 
 <body>
 
-    <div class="slideshow-container">
+    <main class="slideshow-container">
 
-        <h2 id="empty-message">
-            Welcome to Visitor Photo Slideshow!
-            <br><br>
-            Waiting for photos...
-        </h2>
+        <div class="slideshow-heading">
+            ✨ Visitor Photo Slideshow
+        </div>
 
-        <img id="slide-image" alt="Visitor uploaded photo">
+        <div class="photo-stage">
+
+            <h2 id="empty-message">
+                Welcome to Visitor Photo Slideshow!
+                <br><br>
+                Waiting for photos...
+            </h2>
+
+            <img
+                id="slide-image"
+                alt="Visitor uploaded photo"
+            >
+
+        </div>
 
         <div class="controls">
 
@@ -85,15 +43,13 @@
 
             <button onclick="nextPhoto()">Next</button>
 
-            <button onclick="toggleFullscreen()">
-                Full Screen
-            </button>
+            <button onclick="toggleFullscreen()">Full Screen</button>
 
         </div>
 
-    </div>
+    </main>
 
     <script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>
-<script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>
+
 </body>
 </html>
